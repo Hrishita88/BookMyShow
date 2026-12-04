@@ -115,6 +115,13 @@
     background-color: #28a745;
     color: white;
   }
+  /* the checkbox is hidden, so colour the label when its seat is ticked */
+  .seat input:checked + label {
+    background-color: #28a745;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+  }
   .seat.sold {
     background-color: #ccc;
     cursor: not-allowed;
