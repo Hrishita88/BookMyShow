@@ -22,12 +22,14 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.0/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-!a08m$k62eznz4z+wc+@-)dvz^p-pkjsa+#gf!mrnc5t)tk=&r'
+SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-dev-key-change-me')
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+# Set DEBUG=True in your environment for local development.
+DEBUG = os.environ.get('DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['*']
+# comma separated, e.g. ALLOWED_HOSTS=localhost,my-app.vercel.app
+ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', 'localhost,127.0.0.1,.vercel.app').split(',')
 
 
 # Application definition
@@ -90,8 +92,10 @@ DATABASES = {
         'NAME': BASE_DIR / 'db.sqlite3',
     }
 }
-DATABASES['default']= dj_database_url.parse('postgresql://django_bookmyshow_i6c6_user:1JrcujgZtq3GPoW6x24bYLtrX3UefWZE@dpg-ctd8qrrqf0us73bmkus0-a.oregon-postgres.render.com/django_bookmyshow_i6c6')
-#
+# On Vercel, set DATABASE_URL to the Postgres connection string.
+# Without it the project falls back to the local SQLite file above.
+if os.environ.get('DATABASE_URL'):
+    DATABASES['default'] = dj_database_url.parse(os.environ['DATABASE_URL'])
 
 # Password validation
 # https://docs.djangoproject.com/en/5.0/ref/settings/#auth-password-validators
