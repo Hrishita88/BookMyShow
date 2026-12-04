@@ -37,6 +37,9 @@
         <div class="card-body">
           <h5 class="card-title text-center mb-4">Select Your Seats</h5>
           <div class="screen">All eyes this way please!</div>
+          {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
 
           <form method="POST">
             {% csrf_token %}
